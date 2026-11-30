@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saiful Islam Sakib – EEE Student, CUET</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📡%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#EEF3F4;--ink:#10222A;--mute:#52656E;--line:#C9D5DA;--sig:#B85F00;--atom:#1F7A7E;--surf:#E3EBEE;color-scheme:light;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1519;--ink:#E8F0F2;--mute:#90A4AC;--line:#21343C;--sig:#F2A03D;--atom:#5CC8C0;--surf:#122127;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1519;--ink:#E8F0F2;--mute:#90A4AC;--line:#21343C;--sig:#F2A03D;--atom:#5CC8C0;--surf:#122127;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+body{overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;padding:calc(14px + env(safe-area-inset-top,0px)) 24px 14px;display:flex;gap:20px;align-items:center;font-size:14px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(10px)}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
+nav .hm{display:none}
+@media(min-width:640px){nav .hm{display:inline}}
+nav button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:72px;pointer-events:none}
+h1{font:800 clamp(46px,10vw,96px)/.98 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 20px;letter-spacing:-.035em;text-shadow:0 0 28px var(--bg),0 0 10px var(--bg)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;background:linear-gradient(to top,var(--bg) 18%,transparent);pointer-events:none;z-index:1}
+.tag{font-size:19px;color:var(--mute);max-width:30em;margin:0 0 26px}
+.cta{pointer-events:auto;display:inline-block;background:var(--ink);color:var(--bg);padding:11px 24px;border-radius:999px;text-decoration:none;font-weight:500}
+section{padding:70px 0 10px;border-top:1px solid var(--line)}
+h2{font:500 30px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0 0 24px}
+.proj{padding:22px 0;border-bottom:1px solid var(--line)}.proj:last-child{border:0}
+.proj h3{margin:0 0 4px;font-size:19px;font-weight:600}
+.proj p{margin:0;color:var(--mute);max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--surf);padding:3px 12px;border-radius:999px;font-size:13px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.skills h3{font-size:15px;margin:0 0 8px}
+.skills ul{margin:0;padding:0;list-style:none;color:var(--mute)}
+.row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:500}.row span{color:var(--mute)}
+.row small{color:var(--mute);font-size:14px;display:block;max-width:46ch}
+.row>span{white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{color:var(--ink);border:1px solid var(--line);padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:500}
+.links a:hover{border-color:var(--sig);color:var(--sig)}
+.ph{float:right;width:132px;height:132px;border-radius:50%;margin:0 0 12px 22px;border:2px solid var(--line);object-fit:cover;object-position:50% 20%}
+#about::after{content:"";display:block;clear:both}
+.ach{margin:0;padding-left:18px;color:var(--mute)}
+.ach li{margin-bottom:6px}
+.links a{display:inline-flex;align-items:center;gap:9px}
+.ic{width:20px;height:20px;flex:none}
+.cinfo{display:grid;gap:14px;margin:0 0 24px}
+.cinfo small{display:block;color:var(--mute);font-size:13px}
+.cinfo a{color:var(--ink);font-size:19px;text-decoration:none}
+section:nth-of-type(even){background:var(--surf);box-shadow:0 0 0 100vmax var(--surf);clip-path:inset(0 -100vmax);padding-bottom:64px}
+section:nth-of-type(even) .chips span{background:var(--bg)}
+.proj p{max-width:80ch}
+footer{padding:56px 0 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#EA4335"/><path d="M4.5 7.5h15v9h-15zM4.5 8l7.5 5.5L19.5 8" stroke="#fff" fill="none" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="i-li" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="6.6" cy="6.9" r="1.7" fill="#fff"/><rect x="5" y="9.6" width="3.2" height="9.2" fill="#fff"/><path d="M10.3 9.6h3v1.3c.5-.9 1.6-1.5 3-1.5 2.7 0 3.6 1.7 3.6 4.2v5.2h-3.2v-4.6c0-1.2-.4-2-1.5-2-1.200 0-1.700.9-1.700 2.100v4.500h-3.200z" fill="#fff"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><circle cx="12" cy="11.5" r="6" stroke="#fff" fill="none" stroke-width="1.6"/><path d="M6 18.500l1-3.600 2.600 2.600z" fill="#fff"/><path d="M9.700 9.200c.2 2.300 2.800 4.900 5.100 5.100l1-1.300-1.700-1-.8.6c-.9-.4-1.600-1.100-2-2l.6-.8-1-1.700z" fill="#fff"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.500 11.800l12.500-5-2 11.500-4-3-2 1.900-.3-3.900 6.500-5.300-8 4.600z" fill="#fff"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#1877F2"/><path d="M13.300 19v-6h2l.4-2.400h-2.400V9.200c0-.7.3-1.200 1.300-1.200h1.200V5.900c-.2 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H8.900V13H11v6z" fill="#fff"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="6" y="6" width="12" height="12" rx="4" stroke="#fff" fill="none" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="#fff" fill="none" stroke-width="1.6"/><circle cx="16.200" cy="7.800" r=".9" fill="#fff"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#15202B"/><path d="M7 6.500l10 11" stroke="#fff" stroke-width="2.200"/><path d="M17 6.500l-4.200 4.600M11.200 12.900L7 17.500" stroke="#fff" stroke-width="1.200"/></symbol>
+<symbol id="i-dc" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#5865F2"/><path d="M6.500 9c1.500-1 3.200-1.400 3.200-1.400l.3.700h4l.3-.7S16 8 17.500 9c1.100 2 1.600 4 1.500 6.500-1.200.9-2.600 1.500-3.700 1.700l-.8-1.300h-5l-.8 1.300C6.600 17 5.300 16.400 4.200 15.500 4.100 13 5.100 11 6.500 9z" fill="#fff"/><circle cx="9.600" cy="12.800" r="1.300" fill="#5865F2"/><circle cx="14.400" cy="12.800" r="1.300" fill="#5865F2"/></symbol>
+<symbol id="i-gs" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#4285F4"/><path d="M12 5l8 4-8 4-8-4z" fill="#fff"/><path d="M7 12.200v3.300c0 1 2.200 2.300 5 2.300s5-1.300 5-2.300v-3.300l-5 2.500z" fill="#fff"/></symbol>
+<symbol id="i-rg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#00A99D"/><text x="12" y="15.600" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10.500" fill="#fff">RG</text></symbol>
+<symbol id="i-imo" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1E88E5"/><text x="12" y="15.500" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9.500" fill="#fff">imo</text></symbol>
+<symbol id="i-dr" viewBox="0 0 24 24"><path d="M8.500 3h7l6.500 11.200h-7z" fill="#FFBA00"/><path d="M21.500 14.200l-3.500 6H6l3.500-6z" fill="#2684FC"/><path d="M8.500 3L2 14.200l3.500 6 6.500-11.200z" fill="#00AC47"/></symbol>
+<symbol id="i-cf" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><rect x="4" y="11" width="4" height="9" fill="#F8C61B"/><rect x="10" y="4" width="4" height="16" fill="#1F8ACB"/><rect x="16" y="8" width="4" height="12" fill="#E3402F"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF0000"/><path d="M9.800 8.200v7.600l6.400-3.800z" fill="#fff"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#24292F"/><text x="12" y="15.600" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10.500" fill="#fff">GH</text></symbol>
+</defs></svg>
+<nav><a href="#about">About</a><a class="hm" href="#projects">Projects</a><a class="hm" href="#skills">Skills</a><a class="hm" href="#education">Education</a><a href="lab.html">Lab work</a><a href="#contact">Contact</a>
+<button id="t" type="button" aria-label="Toggle light or dark theme">Theme</button></nav>
+
+<div class="hero">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1>Saiful Islam<br>Sakib</h1>
+<p class="tag">Final-year Electrical and Electronic Engineering student at CUET, interested in electronics, signal processing, AI and robotics. Secretary General, IEEE Signal Processing Society CUET Chapter.</p>
+<a class="cta" href="#projects">View projects</a>
+</div></div>
+
+<div class="wrap">
+<section id="about"><h2>About</h2>
+<img class="ph" src="data:image/jpeg;base64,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" width="160" height="160" alt="Portrait of Saiful Islam Sakib">
+<p>I’m a final-year Electrical and Electronic Engineering student at CUET, working on my thesis in biosensor design and simulation. My interests include electronics, signal processing, machine learning, AI, robotics and IoT, and I enjoy circuit problems, algorithms and numerical analysis.</p>
+<p>I work in C, C++, Python and MATLAB, and I’ve held executive and leadership roles in several university clubs, which built my teamwork and organizational skills. I also enjoy case-solving, I’m curious about space, and I try to support my peers in both academic and extracurricular work.</p>
+<p>I’m always happy to connect with people working on real-world engineering problems.</p>
+<p style="color:var(--mute);font-size:14px">Date of birth: 25 July 2003</p></section>
+
+<section id="projects"><h2>Projects</h2>
+<div class="proj"><h3>PSHE-based biosensor using tellurene</h3>
+<p>[Thesis project. Describe in 2–3 lines how the sensor detects cancer cells, what you simulated, and the main result.]</p>
+<div class="chips"><span>Tellurene</span><span>PSHE</span><span>Simulation</span><span>[add tools]</span></div></div>
+<div class="proj"><h3>FSK demodulator</h3>
+<p>Designed and simulated a non-coherent FSK demodulator in Proteus. Two op-amp band-pass filters, one for each signalling frequency, feed diode envelope detectors, and a comparator recovers the binary data. The decoded text was verified on a virtual terminal and an oscilloscope. Measured mark and space frequencies were about 877 Hz and 502.5 Hz at roughly 50 baud.</p>
+<div class="chips"><span>Proteus</span><span>Op-amp filters</span><span>Envelope detector</span><span>FSK</span></div></div>
+<div class="proj"><h3>Line Following Robot (LFR)</h3><p>Built a line following robot that tracks a line on the ground using infrared sensors. An Arduino reads the sensor array and drives two DC motors through a motor driver to keep the robot on the track.</p>
+<div class="chips"><span>Arduino</span><span>IR sensors</span><span>Motor driver</span><span>DC motors</span></div></div>
+<div class="proj"><h3>Digital Inductance Meter</h3><p>Team project: a low-cost inductance meter built on LC resonance. A known 1 µF capacitor and the unknown inductor form a tank circuit, an S339P comparator squares its oscillation, and an Arduino measures the period with pulseIn() to calculate and display the inductance on an LCD. Tested on inductors of roughly 50–120 µH and compared against a standard LCR meter.</p>
+<div class="chips"><span>Arduino</span><span>S339P comparator</span><span>LC resonance</span><span>Tinkercad</span></div></div>
+<div class="proj"><h3>PCM Encoder and Decoder</h3><p>Team project: designed a complete pulse code modulation system. The decoder converts the 8-bit PCM bitstream back to an analog signal through a uniform decoder and a Butterworth low-pass filter, and was validated in MATLAB/Simulink and Proteus. The Arduino hardware build was disturbed by 50 Hz mains interference, so we analysed the cause and the fixes (shielding, shorter wiring, active filters, PCB).</p>
+<div class="chips"><span>MATLAB/Simulink</span><span>Proteus</span><span>Arduino</span><span>Digital communication</span></div></div>
+<div class="proj"><h3>Lightning Detector</h3><p>Team project: a lightning detector circuit. An antenna and LC network tuned to about 300 kHz picks up the radio burst from a lightning discharge, transistors amplify it, and a monostable flasher circuit lights an LED. Simulated in Proteus, laid out as a PCB and built on a breadboard.</p>
+<div class="chips"><span>Proteus</span><span>PCB design</span><span>RF circuit</span><span>Transistors</span></div></div>
+<div class="proj"><h3>205 kVA Distribution Transformer Design</h3><p>Designed a 3-phase, 50 Hz, 6.6 kV/415 V delta-star distribution transformer: core and winding design, losses, efficiency (98.5% at full load), regulation, and the cooling tank.</p>
+<div class="chips"><span>Transformer design</span><span>Machine design</span><span>Power systems</span></div></div>
+<div class="proj"><h3>IEEE Signal Processing Cup 2026</h3><p>Team entry in the 2026 IEEE Signal Processing Cup, whose challenge is real-time audio-visual zooming on smartphones using a two-microphone array. Submitted the Phase 1 proof of concept.</p>
+<div class="chips"><span>Array signal processing</span><span>Audio processing</span><span>Proof of concept</span></div></div>
+<div class="proj"><h3>Smart Home Electronic Service Design (in progress)</h3><p>Working in a group on an electronic service design for a smart home in AutoCAD, as part of a course.</p>
+<div class="chips"><span>AutoCAD</span><span>Smart home</span></div></div>
+<div class="proj"><h3>Course Management System</h3><p>Group project for an object-oriented programming course: a course management system built using OOP concepts.</p>
+<div class="chips"><span>OOP</span><span>Group project</span></div></div>
+<div class="proj"><h3>Mental Health Presentation (Team Changemakers)</h3><p>Group presentation on mental health for an English course, by a team of ten. My part covered signs and symptoms.</p>
+<div class="chips"><span>English speaking</span><span>Teamwork</span><span>Presentation</span></div></div>
+<div class="proj"><h3>MRI and CT Image Blending (on hold)</h3><p>Worked on an image blending technique for combining MRI and CT scans under Prof. Dr. Mohammad Ahsanullah, Department of EEE. The work is currently on hold.</p>
+<div class="chips"><span>Image processing</span><span>MRI</span><span>CT</span></div></div>
+<div class="proj"><h3>Perovskite Solar Cell Simulation (on hold)</h3><p>Started simulating a perovskite solar cell in SCAPS-1D. The work is on hold because of academic workload.</p>
+<div class="chips"><span>SCAPS-1D</span><span>Perovskite</span><span>Solar cell</span></div></div></section>
+
+<section id="skills"><h2>Skills</h2>
+<div class="skills">
+<div><h3>Core areas</h3><ul><li>Biosensor design and modeling</li><li>Signal processing</li><li>FSK modulation and demodulation</li></ul></div>
+<div><h3>Photonics and device simulation</h3><ul><li>COMSOL Multiphysics</li><li>Ansys Lumerical</li><li>Tidy3D</li><li>SCAPS-1D</li><li>Quantum ESPRESSO</li></ul></div>
+<div><h3>Circuit and RF design</h3><ul><li>Cadence</li><li>AWR</li><li>ADS</li><li>Proteus</li><li>Tinkercad</li><li>Emu8086</li><li>PCB design</li></ul></div>
+<div><h3>Power systems</h3><ul><li>PowerWorld</li></ul></div>
+<div><h3>Programming and data</h3><ul><li>C, C++</li><li>MATLAB</li><li>Python (Anaconda, Spyder, Jupyter Notebook, PyCharm)</li><li>Code::Blocks</li><li>Visual Studio</li><li>Arduino IDE</li></ul></div>
+<div><h3>Documentation and design</h3><ul><li>LaTeX</li><li>MS Word, Excel, PowerPoint</li><li>AutoCAD</li></ul></div></div></section>
+
+<section id="education"><h2>Education</h2>
+<div class="row"><div><b>B.Sc. in Electrical and Electronic Engineering</b><small>Chittagong University of Engineering and Technology (CUET)<br>CGPA 3.88 / 4.00 (so far)<br>Thesis: [Thesis title]<br>Supervisor: Dr. Md. Istiaque Reja, Professor, Department of EEE, CUET</small></div><span>Final year</span></div>
+<div class="row"><div><b>Higher Secondary Certificate (HSC)</b><small>Chittagong College · GPA 5.00 / 5.00 (Golden A+) · Government scholarship (General)</small></div><span>2021</span></div>
+<div class="row"><div><b>Secondary School Certificate (SSC)</b><small>Bangladesh Military Academy High School · GPA 5.00 / 5.00 (Golden A+) · Government scholarship (Talentpool)</small></div><span>2019</span></div>
+<div class="row"><div><b>Junior School Certificate (JSC)</b><small>Bangladesh Military Academy High School · GPA 5.00 / 5.00 (Golden A+) · Government scholarship (General)</small></div><span>2016</span></div>
+<div class="row"><div><b>Primary School Certificate (PSC)</b><small>H.S. Haque Institute · GPA 5.00 / 5.00 (Golden A+) · Government scholarship (Talentpool)</small></div><span>2013</span></div>
+<h2 style="margin-top:44px">Publications</h2>
+<div class="row"><div><b>[Paper or conference title]</b><small>[Authors]</small></div><span>[Venue, Year]</span></div></section>
+
+<section id="experience"><h2>Experience</h2>
+<div class="row"><div><b>Secretary General</b><small>IEEE CUET Signal Processing Society (SPS)</small></div><span>Sep 2026 – Present</span></div>
+<div class="row"><div><b>Vice Chair</b><small>IEEE CUET Signal Processing Society (SPS)</small></div><span>Aug 2025 – 2026</span></div>
+<div class="row"><div><b>Executive Member</b><small>IEEE CUET Student Branch<br>Also: Executive of Activity and Outreach (Jul 2025 – Nov 2026); Assistant Secretary of Promotion and Branding (Jul – Dec 2024)</small></div><span>Jul 2024 – Present</span></div>
+<div class="row"><div><b>Industrial Attachment</b><small>Walton Hi-Tech Industries PLC, Chandra, Kaliakoir, Gazipur<br>Hands-on exposure to EPS and thermoforming machines, polyfoam processing, cutting and shaping, and quality control and environmental management systems</small></div><span>15 – 30 Apr 2026</span></div>
+<div class="row"><div><b>Program Coordinator</b><small>Triscend</small></div><span>Nov 2026</span></div>
+<div class="row"><div><b>Sponsorship Management Lead</b><small>SciBlitz 2.0</small></div><span>2026</span></div>
+<div class="row"><div><b>Assistant Secretary of Promotion and Branding</b><small>Face the Case Competition</small></div><span>2024</span></div>
+<div class="row"><div><b>General Member</b><small>Robo Mechatronics Association (RMA)</small></div><span>Jan 2024 – Nov 2026</span></div>
+<div class="row"><div><b>Sub Executive</b><small>Chittagong Student Forum (CSF), CUET</small></div><span>Jan 2023 – Nov 2026</span></div>
+<div class="row"><div><b>Founder and Group Ambassador</b><small>Knowledge Attic</small></div><span>Sep 2021 – Present</span></div>
+<div class="row"><div><b>Question Typer</b><small>Academic and Admission Pathshala</small></div><span>Jan 2023 – Dec 2023</span></div>
+<div class="row"><div><b>Private Tutor</b><small>Private tuition</small></div><span>2019 – Present</span></div></section>
+
+<section id="achievements"><h2>Achievements</h2>
+<ul class="ach"><li>CGPA 3.88 / 4.00 so far in B.Sc. in EEE at CUET</li><li>GPA 5.00 / 5.00 (Golden A+) in PSC, JSC, SSC and HSC, with a government scholarship at every stage</li><li>Roll 1 and class captain from KG to class 6, and again in classes 9–10</li><li>2nd runner-up, Regional Biology Olympiad (Dec 2021)</li><li>Champion in quiz and essay competitions at H.S. Haque Institute, Bangladesh Military Academy High School, Chittagong College and CUET</li><li>Quiz Champion, Chorcha</li><li>Art Competition, H.S. Haque Institute</li><li>Took part in math, ICT and science olympiads and quiz competitions at inter-cantonment school events in Chattogram, representing Bangladesh Military Academy High School</li></ul></section>
+
+<section id="seminars"><h2>Seminars, webinars and events</h2>
+<div class="row"><div><b>Advances in Photonic and Electrochemical Biosensors: Basics, Design and Simulation</b><small>Attended · IEEE CUET Student Branch with IEEE Photonics Society CUET Chapter · CUET</small></div><span>24 Jun 2026</span></div>
+<div class="row"><div><b>Biomedical Signal Processing and Signal Processors</b><small>Organizer · Webinar by IEEE Signal Processing Society CUET Chapter with IEEE CUET Student Branch</small></div><span>28 Dec 2025</span></div>
+<div class="row"><div><b>Unlocking IEEE SP Cup and VIP Cup: A Beginner’s Guide</b><small>Organizer · Webinar by IEEE Signal Processing Society CUET Chapter with IEEE Computer Society CUET Student Branch Chapter</small></div><span>27 Sep 2025</span></div>
+<div class="row"><div><b>Winter Symposium on Silicon Photonics and Nanofabrication 2026</b><small>Attended · Organized by the Optica Student Chapter, University of Chittagong</small></div><span>2026</span></div>
+<div class="row"><div><b>Level Up Your Skill: CV Making and Social Communication Excellence</b><small>Participated · Webinar by IEEE CUET Student Branch · Certificate of Appreciation</small></div><span></span></div>
+<div class="row"><div><b>Industrial visit to GEMCO</b><small>Distribution transformer manufacturing · Machine Design course</small></div><span>17 Dec 2024</span></div>
+<div class="row"><div><b>Digital Logic Circuit Design Contest (Batch 22)</b><small>Organizer · Contest organized by IEEE CUET</small></div><span></span></div></section>
+
+<section id="contact"><h2>Contact</h2>
+<p>Open to research collaborations and internships. Feel free to reach out.</p>
+<div class="cinfo"><div><small>Phone</small><a href="tel:+8801831559759" target="_blank" rel="noopener">+880 1831-559759</a><br><a href="tel:+8801406928266" target="_blank" rel="noopener">+880 1406-928266</a></div><div><small>imo</small><span style="display:inline-flex;align-items:center;gap:9px;font-size:19px"><svg class="ic" aria-hidden="true"><use href="#i-imo"/></svg>+880 1831-559759</span></div><div><small>Discord</small><span style="display:inline-flex;align-items:center;gap:9px;font-size:19px"><svg class="ic" aria-hidden="true"><use href="#i-dc"/></svg>sakib108149</span></div><div><small>Email</small><a href="mailto:saifulislamsakib576@gmail.com" target="_blank" rel="noopener">saifulislamsakib576@gmail.com</a><br><a href="mailto:u2102036@student.cuet.ac.bd" target="_blank" rel="noopener">u2102036@student.cuet.ac.bd</a></div></div>
+<div class="links"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=saifulislamsakib576@gmail.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email</a><a href="https://www.linkedin.com/in/sakib108149" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</a><a href="https://wa.me/8801406928266" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a href="https://t.me/Sakib100499" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a href="https://www.facebook.com/share/1GtfbhZkQB/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a><a href="https://www.instagram.com/saifulislamsakib576" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a href="https://x.com/Sakib100499" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>X</a><a href="https://scholar.google.com/citations?user=SMSUehIAAAAJ" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gs"/></svg>Google Scholar</a><a href="https://www.researchgate.net/profile/Saiful-Islam-Sakib-2" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-rg"/></svg>ResearchGate</a><a href="https://github.com/sakib108149" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a><a href="https://youtube.com/@saifulislamsakib7456" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a><a href="https://codeforces.com/profile/Sakib_108149" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-cf"/></svg>Codeforces</a></div></section>
+<footer>© 2026 Saiful Islam Sakib</footer>
+</div>
+
+<script>
+var root=document.documentElement;
+function css(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+document.getElementById('t').addEventListener('click',function(){
+var d=root.getAttribute('data-theme');
+var dark=d?d==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+root.setAttribute('data-theme',dark?'light':'dark');recolor();
+});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){setTimeout(recolor,0)});
+
+var recolor=function(){};
+try{
+var cv=document.getElementById('gl');
+var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);
+C.position.set(0,0,17);
+var G=new THREE.Group();S.add(G);
+// Tellurium-style lattice: helical atom chains on a hexagonal grid
+var chains=[],pos=[],hi=[];
+var N=14,spacing=1.9;
+for(var q=-2;q<=2;q++)for(var r=-2;r<=2;r++){
+ if(Math.abs(q+r)>2)continue;
+ var cx=spacing*(q+r/2),cz=spacing*(r*0.866),ph=(q*2+r)*0.7;
+ var pts=[];
+ for(var i=0;i<N;i++){var a=i*2.094+ph;pts.push(new THREE.Vector3(cx+0.6*Math.cos(a),(i-N/2)*0.55,cz+0.6*Math.sin(a)))}
+ chains.push(pts);
+}
+var tot=chains.length*N;
+var geo=new THREE.SphereGeometry(.2,16,12);
+var mat=new THREE.MeshBasicMaterial({color:0xffffff});
+var inst=new THREE.InstancedMesh(geo,mat,tot);
+var lg=new THREE.BufferGeometry(),lp=[];
+var k=0,m=new THREE.Matrix4(),col=new THREE.Color();
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+chains.forEach(function(p){
+ p.forEach(function(v,i){m.setPosition(v);inst.setMatrixAt(k,m);if(rnd()<.05)hi.push(k);pos.push(v);k++;
+  if(i>0){var u=p[i-1];lp.push(u.x,u.y,u.z,v.x,v.y,v.z)}});
+});
+lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+var lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({transparent:true,opacity:.35}));
+G.add(inst);G.add(lines);
+G.rotation.x=.25;
+recolor=function(){
+ var a=new THREE.Color(css('--atom')),s=new THREE.Color(css('--sig'));
+ for(var i=0;i<tot;i++)inst.setColorAt(i,hi.indexOf(i)>=0?s:a);
+ inst.instanceColor.needsUpdate=true;
+ lines.material.color.set(css('--atom'));
+};
+recolor();
+var mx=0,my=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;
+ var wide=w>760;G.position.set(wide?4.2:0,wide?0:2.5,0);G.scale.setScalar(wide?1:.56);C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+var t0=0;
+function loop(t){
+ if(!reduce)G.rotation.y=t*.00012+mx*.6;
+ G.rotation.x=.25+my*.3;
+ for(var j=0;j<hi.length;j++){var s=1+.5*Math.sin(t*.003+j);
+  m.makeScale(s,s,s);m.setPosition(pos[hi[j]]);inst.setMatrixAt(hi[j],m)}
+ inst.instanceMatrix.needsUpdate=true;
+ R.render(S,C);requestAnimationFrame(loop);
+}
+if(reduce){R.render(S,C)}else requestAnimationFrame(loop);
+}catch(e){console.error(e)}
+</script>
+</body>
+</html>
