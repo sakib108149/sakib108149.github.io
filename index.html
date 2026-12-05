@@ -102,6 +102,7 @@ body.sub .open{display:none}
 @media(max-width:760px){body.sub #gl{height:110px}body.sub .hero .wrap{padding-top:8px;padding-bottom:18px}}
 #labLive>section:first-child,#labStatic>section:first-child{border-top:0;margin-top:0;padding-top:56px}
 #labLive[hidden],#labStatic[hidden]{display:none}
+@media(min-width:761px){body.sub .hero::after{display:none}body.sub #gl{left:auto;right:5%;width:34%}body.sub .tag{max-width:min(40em,56%)}body.sub .hero .wrap{padding-top:78px;padding-bottom:24px}}
 </style>
 </head>
 <body>
@@ -280,7 +281,12 @@ recolor();
 var mx=0,my=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function size(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;
- var wide=w>760;G.position.set(wide?4.2:0,0,0);G.scale.setScalar(wide?1:(h<150?.8:1.1));C.updateProjectionMatrix()}
+ var wide=innerWidth>760;
+ if(wide){var vh=12.37,vw=vh*(w/h),nav=58,comp=h<300;
+  G.position.set(comp?0:vw*.19,-(nav/2/h)*vh,0);
+  G.scale.setScalar(comp?Math.min(1,(h-nav-30)/h*vh*.82/7.7):1)}
+ else{G.position.set(0,0,0);G.scale.setScalar(h<150?.8:1.1)}
+ C.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 var t0=0;
 function loop(t){
