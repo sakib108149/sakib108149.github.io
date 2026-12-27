@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saiful Islam Sakib – EEE Student, CUET</title>
-<meta name="claude:search" content="Personal portfolio website of an electrical and electronic engineering student, with separate pages for About, Experience, Projects, Publications, Seminars and Events, Lab Work and Contact. Dark and light theme with a rotating 3D atomic lattice in the header. Resembles a academic CV site or developer portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📡%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
@@ -139,7 +139,7 @@ body.sub .open{display:none}
 <p>I’m a final-year Electrical and Electronic Engineering student at CUET, working on my thesis in biosensor design and simulation. My interests include electronics, signal processing, machine learning, AI, robotics and IoT, and I enjoy circuit problems, algorithms and numerical analysis.</p>
 <p>I work in C, C++, Python and MATLAB, and I’ve held executive and leadership roles in several university clubs, which built my teamwork and organizational skills. I also enjoy case-solving, I’m curious about space, and I try to support my peers in both academic and extracurricular work.</p>
 <p>I’m always happy to connect with people working on real-world engineering problems.</p>
-<p style="color:var(--mute);font-size:14px">Date of birth: 25 July 2003</p><div class="cvbox" id="cv"><h3>Curriculum Vitae</h3><p>My CV as a 2-page PDF: profile, education, thesis, projects, experience, skills and achievements.</p><a class="cta" href="https://sakib108149.github.io/Saiful-Islam-Sakib-CV.pdf" download target="_blank" rel="noopener">Download CV (PDF)</a></div></section>
+<p style="color:var(--mute);font-size:14px">Date of birth: 25 July 2003</p><div class="cvbox" id="cv"><h3>Curriculum Vitae</h3><p>My CV as a 2-page PDF: profile, education, thesis, projects, experience, skills and achievements.</p><a class="cta" href="Saiful-Islam-Sakib-CV.pdf" download target="_blank" rel="noopener">Download CV (PDF)</a></div></section>
 <section id="education"><h2>Education</h2>
 <div class="row"><div><b>B.Sc. in Electrical and Electronic Engineering</b><small>Chittagong University of Engineering and Technology (CUET)<br>CGPA 3.88 / 4.00 (so far)<br>Thesis: Photonic Spin Hall Effect Biosensor Using Tellurene for Cancer Cell Detection<br>Supervisor: Dr. Md. Istiaque Reja, Professor, Department of EEE, CUET</small></div><span>Final year</span></div>
 <div class="row"><div><b>Higher Secondary Certificate (HSC)</b><small>Chittagong College · GPA 5.00 / 5.00 (Golden A+) · Government scholarship (General)</small></div><span>2021</span></div>
@@ -326,7 +326,7 @@ function route(){
  if(v){show(v.id.slice(2));el.scrollIntoView()}else{show('about');window.scrollTo(0,0)}
 }
 
-var DRIVE_KEY='',DRIVE_ROOT='1ngo7OWsi6ZFvdHV0eQBrtMddedy4Dq-L',FOLDER='application/vnd.google-apps.folder',labTried=false;
+var DRIVE_KEY='AIzaSyAL4byGbWgV7PDjKk2D6kB5w1crysMgro4',DRIVE_ROOT='1ngo7OWsi6ZFvdHV0eQBrtMddedy4Dq-L',FOLDER='application/vnd.google-apps.folder',labTried=false;
 function dls(parent){var out=[];function page(tok){var u='https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+parent+"' in parents and trashed=false")+'&fields='+encodeURIComponent('nextPageToken,files(id,name,mimeType)')+'&pageSize=1000&key='+DRIVE_KEY+(tok?'&pageToken='+encodeURIComponent(tok):'');return fetch(u).then(function(r){if(!r.ok)throw new Error('Drive '+r.status);return r.json()}).then(function(j){out=out.concat(j.files||[]);return j.nextPageToken?page(j.nextPageToken):out})}return page()}
 function nat(s){return s.replace(/\d+/g,function(n){return('0000'+n).slice(-4)}).toLowerCase()}
 function sn(a){return a.slice().sort(function(x,y){var p=nat(x.name),q=nat(y.name);return p<q?-1:p>q?1:0})}
